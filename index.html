@@ -1,0 +1,516 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 10-Question AI &amp; Workflow Diagnostic | Haven Point Consulting</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Poppins:wght@400;500;600&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --navy:#1C2941;--navy-deep:#141F33;--cream:#F4EFE6;--sand:#EBE3D5;--paper:#FFFDF9;
+  --body:#2B3346;--line:#DCD3C2;--ocean:#2B6CA3;--ocean-light:#5B9AD1;--ocean-pale:#E9F0F6;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--body);font-family:Lato,ui-sans-serif,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.65}
+h1,h2,h3{font-family:Lora,Georgia,serif;color:var(--navy);margin-top:0;font-weight:600;line-height:1.24}
+p{margin-top:0}
+.eyebrow{margin:0 0 22px;color:var(--ocean);font-family:Poppins,sans-serif;font-size:16px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.shell{width:min(880px,calc(100% - 44px));margin:0 auto}
+
+header{background:var(--navy);padding:26px 0}
+header .shell{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.brand{font-family:Lora,Georgia,serif;font-size:26px;font-weight:700;color:#fff;text-decoration:none;line-height:1}
+.brand small{display:block;margin-top:7px;font-family:Poppins,sans-serif;font-size:10px;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--ocean-light)}
+.header-note{font-family:Poppins,sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+
+main{padding:64px 0 90px}
+.card{background:var(--paper);border:1px solid var(--line);box-shadow:0 18px 46px rgba(28,41,65,.10)}
+.pad{padding:clamp(28px,4.5vw,52px)}
+
+/* intro */
+.intro h1{font-size:clamp(30px,3.6vw,44px);letter-spacing:-.004em;margin-bottom:20px}
+.intro .lead{font-size:18px;margin-bottom:30px;max-width:620px}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:34px}
+.fact{background:var(--sand);padding:20px 22px}
+.fact b{display:block;font-family:Lora,Georgia,serif;font-size:21px;color:var(--navy)}
+.fact span{font-size:14px}
+
+.button{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 28px;border:1.5px solid transparent;font-family:Poppins,sans-serif;font-size:13px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;cursor:pointer;transition:.18s ease}
+.button.primary{color:#fff;background:var(--navy);border-color:var(--navy)}
+.button.primary:hover{background:var(--ocean);border-color:var(--ocean)}
+.button.outline{color:var(--navy);background:transparent;border-color:var(--ocean)}
+.button.outline:hover{background:var(--ocean);color:#fff}
+.button.ghost{min-height:44px;padding:0 4px;border:0;background:none;color:var(--ocean);letter-spacing:.06em}
+.button.ghost:hover{color:var(--navy)}
+.button:disabled{opacity:.4;cursor:not-allowed}
+
+/* progress */
+.meter{display:flex;align-items:center;gap:16px;margin-bottom:36px}
+.track{flex:1;height:4px;background:var(--sand)}
+.fill{height:100%;width:0;background:var(--ocean);transition:width .3s ease}
+.count{font-family:Poppins,sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--navy);white-space:nowrap}
+
+/* question */
+.dim{margin:0 0 14px;font-family:Poppins,sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--ocean)}
+.q{font-size:clamp(23px,2.6vw,31px);margin-bottom:28px}
+.opts{display:grid;gap:12px;margin-bottom:30px}
+.opt{display:flex;align-items:flex-start;gap:15px;width:100%;padding:19px 22px;background:#fff;border:1.5px solid var(--line);text-align:left;font:inherit;color:var(--body);cursor:pointer;transition:.15s ease}
+.opt:hover{border-color:var(--ocean);transform:translateX(3px)}
+.opt.sel{border-color:var(--ocean);background:var(--ocean-pale)}
+.dot{flex:none;width:20px;height:20px;margin-top:3px;border:2px solid var(--line);border-radius:50%;transition:.15s ease}
+.opt:hover .dot{border-color:var(--ocean)}
+.opt.sel .dot{border-color:var(--ocean);background:var(--ocean);box-shadow:inset 0 0 0 3.5px #fff}
+.nav-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+
+/* result */
+.tier{padding:34px clamp(24px,4vw,44px);background:var(--navy);color:#fff;margin-bottom:0}
+.tier .eyebrow{color:var(--ocean-light);margin-bottom:16px}
+.tier h2{color:#fff;font-size:clamp(30px,3.6vw,44px);margin-bottom:14px}
+.tier p{margin:0;max-width:640px;color:rgba(255,255,255,.86)}
+.score-line{display:flex;align-items:baseline;gap:12px;margin-bottom:18px}
+.score-num{font-family:Lora,Georgia,serif;font-size:56px;font-weight:600;color:var(--ocean-light);line-height:1}
+.score-of{font-family:Poppins,sans-serif;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.65)}
+.verdict{font-size:clamp(17px,1.9vw,19px);font-weight:700;color:#fff;line-height:1.5;margin:0 0 14px;max-width:660px}
+
+.bars{display:grid;gap:26px;margin-bottom:8px}
+.bar-good{margin:9px 0 0;font-size:15px;line-height:1.55;color:var(--body)}
+.bar-good b{font-weight:700;color:var(--navy)}
+.bar-row .bar-top{display:flex;justify-content:space-between;align-items:baseline;gap:14px;margin-bottom:8px}
+.bar-name{font-family:Poppins,sans-serif;font-size:14px;font-weight:600;color:var(--navy)}
+.bar-val{font-family:Poppins,sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--body)}
+.bar-track{height:12px;background:var(--sand)}
+.bar-fill{height:100%;width:0;background:var(--ocean);transition:width .7s cubic-bezier(.22,1,.36,1)}
+.bar-row.weak .bar-fill{background:var(--navy)}
+.bar-row.weak .bar-name::after{content:"Weakest link";margin-left:10px;padding:3px 8px;background:var(--navy);color:#fff;font-size:10px;letter-spacing:.12em;text-transform:uppercase;vertical-align:middle}
+
+.diag{margin-top:38px;padding:30px clamp(22px,3vw,36px);background:var(--cream);border-left:4px solid var(--ocean)}
+.diag h3{font-size:24px;margin-bottom:12px}
+.diag .costs{margin:18px 0 0;padding:18px 0 0;border-top:1px solid var(--line)}
+.diag .costs b{display:block;font-family:Poppins,sans-serif;font-size:12.5px;font-weight:600;letter-spacing:.13em;text-transform:uppercase;color:var(--ocean);margin-bottom:6px}
+
+.gate{margin-top:38px;padding:32px clamp(22px,3vw,36px);background:var(--sand);border:1px solid var(--line)}
+.gate h3{font-size:23px;margin-bottom:10px}
+.gate p{font-size:15.5px;margin-bottom:20px;max-width:560px}
+.gate-form{display:flex;gap:12px;flex-wrap:wrap}
+.gate input{flex:1;min-width:240px;min-height:54px;padding:0 18px;border:1.5px solid var(--line);background:#fff;font:inherit;color:var(--body)}
+.gate input:focus{outline:none;border-color:var(--ocean)}
+.send-error{margin:22px 0 0;padding:15px 18px;background:#FBEDEA;border-left:4px solid #B0603F;color:#7A3E28;font-size:15px}
+.send-error a{color:#7A3E28;font-weight:700}
+.closing{margin-top:38px;padding:34px clamp(22px,3vw,36px);background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:space-between;gap:26px;flex-wrap:wrap}
+.closing h3{margin:0;color:#fff;font-size:clamp(22px,2.4vw,28px);max-width:460px}
+.button.onDark{color:#fff;border-color:rgba(255,255,255,.5);background:transparent}
+.button.onDark:hover{background:#fff;color:var(--navy);border-color:#fff}
+.restart{margin-top:26px;text-align:center}
+
+footer{background:var(--navy-deep);color:rgba(255,255,255,.68);padding:34px 0;font-size:13.5px}
+footer .shell{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.foot-links{display:flex;flex-wrap:wrap;gap:20px}
+footer a{color:rgba(255,255,255,.78);text-decoration:none}
+footer a:hover{color:#fff;text-decoration:underline}
+
+@media(max-width:640px){
+  .facts{grid-template-columns:1fr}
+  .closing{flex-direction:column;align-items:flex-start}
+  .score-num{font-size:46px}
+}
+.hide{display:none !important}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="shell">
+    <a class="brand" href="https://havenpointconsulting.com/">Haven Point Consulting<small>Systems. AI. Operations.</small></a>
+    <span class="header-note">Free · 3 minutes · No signup to start</span>
+  </div>
+</header>
+
+<main>
+<div class="shell">
+
+  <!-- ===== INTRO ===== -->
+  <section id="intro" class="card pad intro">
+    <p class="eyebrow">The audit I run with my clients</p>
+    <h1>The 10-Question AI &amp; Workflow Diagnostic</h1>
+    <p class="lead">How do you know if you're ready to implement AI automations? Part of the answer is your tools. The bigger part is your process, because automating on top of a broken one just produces mistakes faster. So this asks ten questions about how work actually moves through your business, then gives you a straight answer on where the friction is and what to fix first. Nothing here asks what you know about AI. That part is my job, not yours.</p>
+    <div class="facts">
+      <div class="fact"><b>10 questions</b><span>About three minutes</span></div>
+      <div class="fact"><b>5 areas scored</b><span>How your work moves</span></div>
+      <div class="fact"><b>1 first move</b><span>What to do, and why it's first</span></div>
+    </div>
+    <button class="button primary" id="start">Start the Diagnostic</button>
+  </section>
+
+  <!-- ===== QUESTIONS ===== -->
+  <section id="quiz" class="card pad hide">
+    <div class="meter">
+      <span class="count" id="count">Question 1 of 10</span>
+      <div class="track"><div class="fill" id="fill"></div></div>
+    </div>
+    <p class="dim" id="qdim"></p>
+    <h2 class="q" id="qtext"></h2>
+    <div class="opts" id="opts"></div>
+    <div class="nav-row">
+      <button class="button ghost" id="back">&larr; Back</button>
+      <button class="button primary" id="next" disabled>Next</button>
+    </div>
+  </section>
+
+  <!-- ===== EMAIL GATE, BEFORE THE RESULT ===== -->
+  <section id="emailgate" class="card pad hide">
+    <p class="eyebrow">Your result is ready</p>
+    <h2 class="q" style="margin-bottom:18px">Where should I send it?</h2>
+    <p style="font-size:17px;max-width:600px;margin-bottom:26px">Your full result appears on this page as soon as you enter your email. I read every one of these myself, and I will follow up with you personally about what it would take to fix what it found.</p>
+    <div class="gate" id="gate" style="margin-top:0">
+      <form class="gate-form" id="gateForm">
+        <input type="email" id="email" placeholder="you@company.com" required aria-label="Email address">
+        <button class="button primary" type="submit">Show My Result</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== RESULT ===== -->
+  <section id="result" class="card hide">
+    <div class="tier">
+      <p class="eyebrow">Your Result</p>
+      <h2 id="tierName"></h2>
+      <p class="verdict" id="verdict"></p>
+      <p id="tierBlurb"></p>
+    </div>
+    <div class="pad">
+      <p class="eyebrow">Where You Stand</p>
+      <div class="bars" id="bars"></div>
+
+      <div class="diag">
+        <h3 id="diagTitle"></h3>
+        <p id="diagBody"></p>
+        <div class="costs">
+          <b>What this can't tell you</b>
+          <p id="diagNext" style="margin:0"></p>
+        </div>
+      </div>
+
+      <div class="closing">
+        <h3>Know what you want automated, not how to get there?</h3>
+        <a class="button onDark" href="https://outlook.office.com/book/ConnectwithAngieHavenPointConsulting@NETORGFT19938486.onmicrosoft.com/?ismsaljsauthenabled" target="_blank" rel="noopener">Schedule a Free 30-Minute Consultation</a>
+      </div>
+      <div class="restart"><button class="button ghost" id="restart">Take it again</button></div>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer>
+  <div class="shell">
+    <span>&copy; 2026 Haven Point Consulting</span>
+    <span class="foot-links">
+      <a href="https://havenpointconsulting.com/privacy-policy">Privacy Policy</a>
+      <a href="https://havenpointconsulting.com/terms-of-service">Terms of Service</a>
+      <a href="https://havenpointconsulting.com/accessibility">Accessibility</a>
+    </span>
+  </div>
+</footer>
+
+<script>
+const DIMS = {
+  breaks:  {name:"Where It Breaks", max:3},
+  handoff: {name:"Handoffs", max:6},
+  manual:  {name:"Manual Work", max:6},
+  record:  {name:"The Record", max:6},
+  stack:   {name:"Your Stack", max:6}
+};
+
+/* Q2 is the steering question. It does not score. It decides which
+   first move the readout leads with, so two people with the same
+   score get different answers. */
+const STEER_INDEX = 1;
+
+const Q = [
+  {d:"breaks", q:"Think about the last thing that fell through the cracks. What actually caused it?",
+   a:["Nobody knew it was their turn",
+      "The information was sitting in a system nobody checked",
+      "Someone missed a handoff",
+      "It doesn't really happen"]},
+
+  {d:"breaks", steer:true, q:"If you could hand off one recurring task tomorrow and never touch it again, what would it be?",
+   a:["Chasing people for information or approvals",
+      "Administrative work like invoicing, billing, and job paperwork",
+      "Moving data between systems",
+      "Writing the same kinds of messages or documents over and over",
+      "Pulling numbers together to see what's going on",
+      "Scheduling and coordinating"]},
+
+  {d:"handoff", q:"When a new client, job, or deal comes in, how does it get from the first system into the next one?",
+   a:["Depends who's around",
+      "It gets emailed to whoever handles it next",
+      "It's manually entered",
+      "It moves automatically"]},
+
+  {d:"handoff", q:"How often does work sit waiting because one specific person has to move it forward?",
+   a:["Constantly, and that person is usually me",
+      "Most days",
+      "About weekly",
+      "Rarely, the process runs without any one person"]},
+
+  {d:"manual", q:"How much gets re-typed from one system into another every week?",
+   a:["Hours of it: client details, job details, and numbers all get entered twice",
+      "About an hour a week",
+      "A few minutes here and there",
+      "Nothing, our systems talk to each other"]},
+
+  {d:"manual", q:"How do your recurring reports get built?",
+   a:["We don't have recurring reports, we look things up when someone asks",
+      "Someone rebuilds them from scratch every time",
+      "Someone exports and assembles them",
+      "They generate themselves"]},
+
+  {d:"record", q:"If I asked you right now for the status of every active job, deal, or client, where would you look?",
+   a:["My email, a spreadsheet, and my own head",
+      "Two or three places, and I'd reconcile them",
+      "One system, but I'd double-check it",
+      "One system, and I'd trust what it says"]},
+
+  {d:"record", q:"When a process is documented, where does that documentation live?",
+   a:["It lives in someone's head",
+      "Partly written, mostly known by whoever has done it before",
+      "Written down somewhere, but nobody opens it",
+      "Written down where the team can find it and follow it"]},
+
+  {d:"stack", q:"How many tools does your business pay for every month?",
+   a:["I'd have to check the credit card statement",
+      "More than 10",
+      "5 to 10",
+      "Fewer than 5"]},
+
+  {d:"stack", q:"Take the tool you're in most, your email or your CRM. How much of what it can do are you actually using?",
+   a:["I use it the way I always have, I've never looked at what else is in there",
+      "The basics, mostly",
+      "A good amount",
+      "All of it, rules and automations and the built-in AI are set up"]}
+];
+
+const MAXTOTAL = 27;
+
+const TIERS = [
+  {min:0,  max:8,  name:"Running On You",
+   verdict:"You are a strong candidate for AI automation. Very little here has been wired up yet, which means there is more to gain than in a business that has already done the easy parts.",
+   blurb:"Right now you are the integration. Work moves between your systems because you personally carry it, and the business runs at the speed of your attention. This is completely normal for a business that grew faster than its systems did, and it is the most expensive place to stay."},
+  {min:9,  max:15, name:"Held Together",
+   verdict:"You are a strong candidate for AI automation. The habits are already there. The wiring underneath them is not, and that gap is usually the cheapest thing to close.",
+   blurb:"You have habits and workarounds that mostly work. The cost shows up when someone is out, when volume spikes, or when you need a straight answer quickly. The knowledge exists. It just is not written down or wired into anything yet."},
+  {min:16, max:21, name:"Partly Wired",
+   verdict:"You are a good candidate, and a cheaper one than most. The foundation is already there, so this is targeted work rather than an overhaul.",
+   blurb:"You have real process in some places and gaps in others. This is the stage where targeted fixes pay back fastest, because the foundation is already there. The work now is closing the specific gaps that force people back into manual mode."},
+  {min:22, max:27, name:"Mostly Wired",
+   verdict:"You are further along than most businesses I see, but you are not done. There is less to repair here, which means the opportunity sits in what AI can add on top rather than what it has to fix first.",
+   blurb:"Your systems carry most of the work already. That means the opportunity is no longer fixing breakage, it is the layer above: using what your tools can already do, and adding AI to the steps that are genuinely repetitive."}
+];
+
+/* Diagnosis by weakest area: what is happening, and what is already
+   possible with tools most businesses already pay for. */
+const DIAG = {
+  breaks:{
+    title:"Your bottleneck is ownership.",
+    body:"Things fall through because nobody is clearly holding the next step, not because anyone is careless. When work depends on someone noticing it is their turn, the misses are not random. They cluster around handoffs, and they get worse the busier you are.",
+    possible:"Before any tooling question I would want to see where ownership actually sits today, because reminders on an undefined process just annoy people. Then the three I always check: what you are running, whether those tools talk to each other, and whether AI can connect to them cleanly."
+  },
+  handoff:{
+    title:"Your bottleneck is the handoff.",
+    body:"Work is moving between systems and people by hand, which means it moves at the speed of whoever is free. Every copy, every forwarded email, and every wait is a place the process can stall silently, and you only find out when a client asks.",
+    possible:"I would start with what you are actually running and whether those systems can reach each other, because that answer decides everything downstream. Some connect natively, some need a connector, some need building, and the difference is hours versus weeks. Then whether AI can sit in that path cleanly."
+  },
+  manual:{
+    title:"Your bottleneck is repeat work.",
+    body:"The same information is being entered more than once, and the same documents are being rebuilt from scratch. This is the most measurable kind of waste, because you can put hours against it, and it is usually the first thing that disappears when systems are connected properly.",
+    possible:"The first thing I would look at is your stack: what you are running, whether those tools can already pass data to each other, and whether AI can plug into them cleanly. Re-entry is usually the cheapest thing to remove, but only once you know which of your systems can already reach each other, and that varies more than people expect."
+  },
+  record:{
+    title:"Your bottleneck is the record.",
+    body:"There is no single place you fully trust, so every question costs a reconciliation. This is the one that quietly blocks everything else, because automation built on top of an unreliable record just produces wrong answers faster.",
+    possible:"I would want to see where your data actually lives before anything else, then whether your systems can agree with each other, then whether AI can read from that source cleanly. Automation on top of an unreliable record produces wrong answers faster, so this gets settled before the tooling question is even worth asking."
+  },
+  stack:{
+    title:"Your bottleneck is underused software.",
+    body:"You are paying for capability you are not using. This is the most common pattern I see, and the least talked about, because it does not look like a problem. It looks like a normal monthly bill.",
+    possible:"This is exactly where I would start: what you are paying for, what each of those tools can actually do, whether they talk to each other, and whether AI connects to them cleanly. Most businesses have more capability sitting inside their current subscriptions than they expect, but nobody can tell you how much without opening them up."
+  }
+};
+
+/* NOT SHOWN ON THE PAGE. Angie's call 8/29: the readout names the problem and
+   points to a consultation, it does not prescribe the fix, because how to fix it
+   depends on their actual tools and that diagnosis is the paid work. Kept here so
+   the prescriptive version can be restored in one line if she ever wants it. */
+const MOVES = [
+  "You said you want the chasing gone. Start by writing down who owns each step and what has to be true before work moves to the next one. Then turn on the reminders your existing tools already have, so the follow-up happens without you sending it. Do the ownership part first. Automated nudges on an undefined process just annoy people.",
+  "You said you want the administrative work gone. Invoicing, billing, and the paperwork that follows a finished job are usually the most automatable thing in a business, because by the time you are typing it the information already exists somewhere else. Start by tracing where each field on an invoice actually comes from. In most cases the job or client record already holds all of it, which means the invoice can be generated rather than written.",
+  "You said you want to stop moving data between systems. Pick the single worst pair, usually where new work first gets entered and wherever it has to be re-entered next, and connect just those two. One connection, done properly, removes more manual work than a broad rollout and it proves the pattern before you spend anything.",
+  "You said you want the repeat writing gone. Collect five real examples of the thing you write most often, then build one reusable draft from them and let AI produce the first version from your own material. You stay the editor. Done properly this is the fastest visible win available to most businesses, and it needs no new software.",
+  "You said you want the number-pulling gone. Before automating the report, settle where each number officially comes from, because a report built on a disputed source creates arguments instead of ending them. Once the source is agreed, the weekly rebuild becomes something that generates itself.",
+  "You said you want scheduling and coordinating off your plate. This is usually the cheapest thing to fix and the one people put off longest. Booking links, shared availability, and automatic confirmations and reminders are already built into the calendar and email you pay for. It is an afternoon of setup, not a project."
+];
+
+/* Nothing structural is broken. Do not invent a bottleneck. */
+const CLEAN = {
+  title:"Nothing structural is in your way.",
+  body:"Your work moves between systems, your record holds, and you know what your tools do. That is genuinely uncommon, and it means the usual advice does not apply to you. There is no broken step to fix before you automate, which is normally the thing standing in the way.",
+  possible:"With a foundation like yours the question moves to the stack itself: what you are running, how well those systems talk to each other, and whether AI can connect to them cleanly enough to take on the repetitive middle of a workflow rather than just the ends. That is the conversation worth having, and it needs a look at your actual tools."
+};
+
+const GOOD = {
+  breaks:"Every step has a named owner and written entry criteria, so nothing depends on someone noticing it is their turn.",
+  handoff:"Work moves between systems on its own, and no single person's availability decides how fast the business runs.",
+  manual:"Nothing is typed twice, and recurring documents and reports start from a draft rather than a blank page.",
+  record:"One system holds the truth, everyone trusts it, and questions get answered from it rather than reconciled across three places.",
+  stack:"You know what each tool you pay for can actually do, and the capability you already own is switched on before anything new is bought."
+};
+
+let i = 0;
+let LAST = {};
+const answers = new Array(Q.length).fill(null);
+const $ = id => document.getElementById(id);
+
+function render(){
+  const q = Q[i];
+  $('count').textContent = `Question ${i+1} of ${Q.length}`;
+  $('fill').style.width = ((i)/Q.length*100)+'%';
+  $('qdim').textContent = DIMS[q.d].name;
+  $('qtext').textContent = q.q;
+  $('opts').innerHTML = '';
+  q.a.forEach((text,idx)=>{
+    const b = document.createElement('button');
+    b.className = 'opt' + (answers[i]===idx ? ' sel' : '');
+    b.innerHTML = '<span class="dot"></span><span>'+text+'</span>';
+    b.onclick = ()=>{ answers[i]=idx; render(); };
+    $('opts').appendChild(b);
+  });
+  $('back').style.visibility = i===0 ? 'hidden' : 'visible';
+  $('next').disabled = answers[i]===null;
+  $('next').textContent = i===Q.length-1 ? 'See My Result' : 'Next';
+}
+
+$('start').onclick = ()=>{ $('intro').classList.add('hide'); $('quiz').classList.remove('hide'); render(); window.scrollTo({top:0,behavior:'smooth'}); };
+$('back').onclick = ()=>{ if(i>0){ i--; render(); } };
+$('next').onclick = ()=>{ if(i<Q.length-1){ i++; render(); } else { finish(); } };
+$('restart').onclick = ()=>{ i=0; answers.fill(null); $('result').classList.add('hide'); $('emailgate').classList.add('hide'); $('intro').classList.remove('hide'); window.scrollTo({top:0,behavior:'smooth'}); };
+
+function finish(){
+  const scores = {};
+  Object.keys(DIMS).forEach(k=>scores[k]=0);
+  Q.forEach((q,idx)=>{ if(!q.steer) scores[q.d] += answers[idx]; });
+  const total = Object.values(scores).reduce((a,b)=>a+b,0);
+  const tier = TIERS.find(t=>total>=t.min && total<=t.max);
+
+  const pctOf = k => scores[k] / DIMS[k].max;
+  let weakest = Object.keys(scores)[0];
+  Object.keys(scores).forEach(k=>{ if(pctOf(k) < pctOf(weakest)) weakest = k; });
+
+  // The visitor never sees a number. Angie still gets it in the submission.
+  const opportunity = Math.round(((MAXTOTAL - total) / MAXTOTAL) * 100);
+  $('verdict').textContent  = tier.verdict;
+  $('tierName').textContent = tier.name;
+  $('tierBlurb').textContent = tier.blurb;
+
+  $('bars').innerHTML = '';
+  Object.keys(DIMS).forEach(k=>{
+    const pct = (scores[k]/DIMS[k].max)*100;
+    const row = document.createElement('div');
+    const anyGap = Object.keys(DIMS).some(x => scores[x] < DIMS[x].max);
+    row.className = 'bar-row' + (anyGap && k===weakest ? ' weak' : '');
+    row.innerHTML =
+      '<div class="bar-top"><span class="bar-name">'+DIMS[k].name+'</span></div>'+
+      '<div class="bar-track"><div class="bar-fill"></div></div>'+
+      '<p class="bar-good"><b>What good looks like:</b> '+GOOD[k]+'</p>';
+    $('bars').appendChild(row);
+    requestAnimationFrame(()=>{ row.querySelector('.bar-fill').style.width = pct+'%'; });
+  });
+
+  const steer = answers[STEER_INDEX];
+  const clean = Object.keys(DIMS).every(k => scores[k] === DIMS[k].max);
+  const d = clean ? CLEAN : DIAG[weakest];
+  $('diagTitle').textContent = d.title;
+  $('diagBody').textContent  = d.body;
+  $('diagNext').textContent  =
+    "Naming the problem is the easy part. How to fix it depends entirely on which tools you are actually "
+    + "running and whether they can talk to each other, and this quiz never asked you that. Two businesses with "
+    + "the same result here often need completely different builds, so anything more specific from a quiz would "
+    + "be a guess. You said the thing you would most like to hand off is: "
+    + Q[STEER_INDEX].a[steer].toLowerCase().replace(/\.$/,'')
+    + ". On a call I go through your actual stack, work out what can already connect to what, and tell you what "
+    + "it would take to get that off your plate.";
+
+  LAST = {total:total, pct:opportunity, tier:tier.name, weakest:weakest, steer:steer, scores:scores, answers:answers.slice()};
+
+  $('quiz').classList.add('hide');
+  $('emailgate').classList.remove('hide');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* =================================================================
+   EMAIL CAPTURE VIA FORMSPREE
+
+   ONE THING TO CHANGE: paste your Formspree form ID below.
+   Get it at formspree.io -> New Form -> copy the endpoint.
+   It looks like https://formspree.io/f/abcd1234
+   Paste only the part after /f/
+
+   Until it is filled in, the form still shows the breakdown but
+   nothing is sent anywhere.
+================================================================= */
+/* PASTE A NEW FORMSPREE ID HERE BEFORE THIS GOES LIVE.
+   Empty string = the visitor still gets their result, nothing is sent.
+   Do NOT reuse another form's id, and never ship a placeholder. */
+const FORMSPREE_ID = "myeyyqpl";
+
+$('gateForm').onsubmit = function(e){
+  e.preventDefault();
+  const btn = e.target.querySelector('button');
+  const payload = {
+    email: $('email').value,
+    assessment: "10-Question AI & Workflow Diagnostic",
+    _subject: "AI & Workflow Diagnostic: " + LAST.tier + " (" + LAST.pct + "% opportunity)",
+    opportunity: LAST.pct + "% automation opportunity",
+    raw_score: LAST.total + " of 27",
+    result_tier: LAST.tier,
+    wants_handed_off: Q[STEER_INDEX].a[LAST.steer],
+    weakest_area: DIMS[LAST.weakest].name,
+    area_scores: Object.keys(DIMS).map(k => DIMS[k].name + ": " + LAST.scores[k] + "/" + DIMS[k].max).join(" | "),
+    answers: LAST.answers.map((a,idx) => (idx+1) + ") " + Q[idx].a[a]).join("  ||  ")
+  };
+
+  function reveal(){
+    $('emailgate').classList.add('hide');
+    $('result').classList.remove('hide');
+    window.scrollTo({top:0,behavior:'smooth'});
+  }
+
+  if(!FORMSPREE_ID){ reveal(); return; }
+
+  function failNote(why){
+    // The visitor still gets their breakdown. But the failure is VISIBLE,
+    // so a quietly broken form never looks the same as a working one.
+    const n = document.createElement('p');
+    n.className = 'send-error';
+    n.innerHTML = 'That did not send. Email <a href="mailto:angie@havenpointconsulting.com">angie@havenpointconsulting.com</a> and I will get it to you.';
+    const g = $('gate');
+    g.parentNode.insertBefore(n, g);
+    console.error('[HavenPoint] Formspree send failed:', why);
+  }
+
+  btn.disabled = true; btn.textContent = "Sending...";
+  fetch("https://formspree.io/f/" + FORMSPREE_ID, {
+    method: "POST",
+    headers: {"Content-Type":"application/json","Accept":"application/json"},
+    body: JSON.stringify(payload)
+  })
+  .then(function(r){
+    if(!r.ok){ return r.json().catch(function(){return {};}).then(function(j){ throw new Error(r.status + ' ' + JSON.stringify(j)); }); }
+    reveal();
+  })
+  .catch(function(err){ failNote(err); reveal(); });
+};
+</script>
+</body>
+</html>
